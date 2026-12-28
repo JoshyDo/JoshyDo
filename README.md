@@ -1,25 +1,29 @@
-# Hi, I'm Joshua Dorst ⚡
+# Joshua Dorst
 
-I am a Computer Science student and Software Developer based in Dresden, Germany, specializing in ultra-low-latency systems, kernel-bypass networking, and modern C++.
+**Linux kernel development · Low-latency C++ · Dresden, Germany**
 
-### 🔭 Current Focus
-* Engineering a zero-allocation High-Frequency Trading (HFT) arbitrage engine in **C++20**.
-* Pushing the microsecond barrier using **eBPF/AF_XDP** for direct userspace networking.
-* Exploring parallelized quantitative pricing models via **CUDA** micro-kernels.
+I’m a computer science student working on GPU drivers in Rust and trading infrastructure in C++20. I’m moving from Infineon to **CHECK24 Reise Tech Hub** in January 2027 as a working student in software development.
 
-### 🛠 Tech Stack & Skills
-* **Low-Latency & Systems:** C++20, C, eBPF, AF_XDP, io_uring
-* **Architecture:** Data-Oriented Design, L1/L2 Cache Optimization, Lock-free Data Structures
-* **Hardware & Acceleration:** CUDA, GPU Profiling
-* **General Purpose:** Python, Swift (Native iOS Development)
+My [HFT project](https://github.com/JoshyDo/HFT-Engine) helped me land the role. One problem I’d like to explore there is how to ingest, sort and process large streams of travel offers on Linux. I’m especially interested in where data gets copied, how long it waits in queues and what happens to tail latency under load.
 
-### 📌 Featured Work
-* **[HFT-Engine](https://github.com/JoshyDo/HFT-Engine):** An ultra-low-latency trading engine bypassing the standard OS network stack for sub-microsecond Tick-to-Trade execution.
+## Selected work
 
-### 🏆 Open Source Contributions
-* **[ClickHouse](https://github.com/ClickHouse/ClickHouse/pull/119555):** Engineered an AArch64 NEON SIMD kernel for the database's core filter engine (`countBytesInFilter`). Achieved a 15.3x throughput speedup (125.8 GB/s) and resolved a silent null-map evaluation bug. Reviewed and merged into the master branch.
+### [nvdriver](https://github.com/nvdriver/nvdriver) · Linux GPU driver in Rust
 
-### 📫 Let's Connect
-* [LinkedIn](https://www.linkedin.com/in/jdorst/)
-* [Email](mailto:joshua.dorst06@gmail.com)
+I work on GPU initialization and test how our driver behaves on real hardware. On an RTX 5070 Ti, I [documented how NVML and CUDA clients interact with the driver](https://github.com/nvdriver/nvdriver/pull/1255) and [recorded a baseline with NVIDIA’s driver](https://github.com/nvdriver/nvdriver/pull/2982) for comparison.
+
+### [HFT-Engine](https://github.com/JoshyDo/HFT-Engine) · C++20 microbenchmarks
+
+I built a lock-free single-producer/single-consumer queue, a zero-copy message decoder and an allocation-free limit order book. I measure latency through p99.99 and use an `io_uring` TCP loopback harness to study networking costs separately.
+
+### [ClickHouse #119555](https://github.com/ClickHouse/ClickHouse/pull/119555) · Merged upstream
+
+I optimized two filter-counting functions on ARM64 using NEON vector registers. The PR benchmarks showed up to **15× higher throughput** for filter counting. I also fixed a case where nonzero filter bytes such as `42` could cause a null row to be counted.
+
+### [Backtest-API](https://github.com/JoshyDo/Backtest-API) · Python and C++
+
+I use multithreaded C++ to evaluate moving-average crossover strategies across a grid of parameters from Python.
+
+[LinkedIn](https://www.linkedin.com/in/jdorst/) · [Email](mailto:joshua.dorst06@gmail.com)
+
 <img src="koi/koi.gif" width="256" alt="My koi" />
